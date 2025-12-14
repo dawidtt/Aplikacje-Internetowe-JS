@@ -8,116 +8,139 @@
   </head>
   <body>
     <main>
-      <h1>Witamy w naszym Hotelu</h1>
-      <p>
-        Cieszymy się, że rozważasz pobyt w naszym hotelu! Prosimy o wypełnienie
-        poniższego formularza rezerwacyjnego, abyśmy mogli przygotować dla
-        Ciebie komfortowe i bezpieczne zakwaterowanie. W formularzu podasz
-        podstawowe dane kontaktowe, adres zamieszkania oraz informacje dotyczące
-        płatności. Jeśli podróżujesz z osobami towarzyszącymi, możesz również
-        dodać je w tabeli obok – pamiętaj, aby w przypadku gości niepełnoletnich
-        wskazać opiekuna.
-      </p>
-      <p>
-        Po poprawnym uzupełnieniu wszystkich pól i wysłaniu formularza otrzymasz
-        potwierdzenie rezerwacji. Życzymy miłego planowania podróży i mamy
-        nadzieję, że wkrótce zobaczymy się w Hotelu Aurora!
-      </p>
+      <div id="welcome">
+        <img src="./hotel.jpg" alt="hotel" />
+        <div>
+          <h1>Witamy w naszym Hotelu</h1>
+          <p>
+            Cieszymy się, że rozważasz pobyt w naszym hotelu! Prosimy o
+            wypełnienie poniższego formularza rezerwacyjnego, abyśmy mogli
+            przygotować dla Ciebie komfortowe i bezpieczne zakwaterowanie. W
+            formularzu podasz podstawowe dane kontaktowe, adres zamieszkania
+            oraz informacje dotyczące płatności. Jeśli podróżujesz z osobami
+            towarzyszącymi, możesz również dodać je w tabeli obok – pamiętaj,
+            aby w przypadku gości niepełnoletnich wskazać opiekuna.
+          </p>
+          <p>
+            Po poprawnym uzupełnieniu wszystkich pól i wysłaniu formularza
+            otrzymasz potwierdzenie rezerwacji. Życzymy miłego planowania
+            podróży i mamy nadzieję, że wkrótce zobaczymy się w Hotelu!
+          </p>
+        </div>
+      </div>
 
-      <section id="contact-form">
-        <h2>Zarezerwuj pobyt</h2>
+      <div id="wrapper">
+        <section id="contact-form">
+          <h2>Zarezerwuj pobyt</h2>
 
-        <form id="reservation" name="reservation" novalidate>
-          <div id="error-div"></div>
-          <label class="name">
-            <span>Imię:<span class="error-mark">*</span></span>
-            <input type="text" name="name" required />
-          </label>
-          <label class="surname">
-            <span>Nazwisko:<span class="error-mark">*</span></span>
-            <input type="text" name="surname" required />
-          </label>
-
-          <label class="email">
-            <span>Email:<span class="error-mark">*</span></span>
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="example@email.com"
-            />
-          </label>
-          <label class="check-email">
-            <span>Potwierdź email:<span class="error-mark">*</span></span>
-            <input
-              type="email"
-              name="check-email"
-              required
-              placeholder="example@email.com"
-            />
-          </label>
-          <label class="check-in">
-            <span>Data zameldowania:<span class="error-mark">*</span></span>
-            <input type="date" name="check-in" />
-          </label>
-          <label class="check-out">
-            <span>Data wymeldowania:<span class="error-mark">*</span></span>
-            <input type="date" name="check-out" />
-          </label>
-          <fieldset id="address">
-            <legend>Adres zamieszkania</legend>
-
-            <label class="country"
-              ><span>Kraj:<span class="error-mark">*</span></span>
-              <input type="text" name="country" min="4" />
+          <form id="reservation" name="reservation" novalidate>
+            <div id="error-div"></div>
+            <label class="name">
+              <span>Imię:<span class="error-mark">*</span></span>
+              <input type="text" name="name" required />
+            </label>
+            <label class="surname">
+              <span>Nazwisko:<span class="error-mark">*</span></span>
+              <input type="text" name="surname" required />
             </label>
 
-            <label class="city"
-              ><span>Miasto: <span class="error-mark">*</span></span>
-              <input type="text" name="city" />
-            </label>
-
-            <label class="postal"
-              ><span>Kod pocztowy: <span class="error-mark">*</span></span>
-              <input type="text" name="postal" placeholder="00-000" />
-            </label>
-
-            <label class="street"
-              ><span>Ulica i numer:<span class="error-mark">*</span></span>
-              <input type="text" name="street" />
-            </label>
-          </fieldset>
-          <fieldset id="credit-card">
-            <legend>Dane karty płatniczej</legend>
-
-            <label class="card-num"
-              ><span>Nr. karty:<span class="error-mark">*</span></span>
+            <label class="email">
+              <span>Email:<span class="error-mark">*</span></span>
               <input
-                type="text"
-                name="card-num"
-                placeholder="XXXX XXXX XXXX XXXX"
+                type="email"
+                name="email"
+                required
+                placeholder="example@email.com"
               />
             </label>
+            <label class="check-email">
+              <span>Potwierdź email:<span class="error-mark">*</span></span>
+              <input
+                type="email"
+                name="check-email"
+                required
+                placeholder="example@email.com"
+              />
+            </label>
+            <label class="check-in">
+              <span>Data zameldowania:<span class="error-mark">*</span></span>
+              <input type="date" name="check-in" />
+            </label>
+            <label class="check-out">
+              <span>Data wymeldowania:<span class="error-mark">*</span></span>
+              <input type="date" name="check-out" />
+            </label>
+            <fieldset id="address">
+              <legend>Adres zamieszkania</legend>
 
-            <div id="credit-card-num">
-              <label class="expiration"
-                ><span
-                  >Miesiąc i rok ważności:
-                  <span class="error-mark">*</span></span
-                >
-                <input type="text" name="expiration" placeholder="MM/RR" />
+              <label class="country"
+                ><span>Kraj:<span class="error-mark">*</span></span>
+                <input type="text" name="country" min="4" />
               </label>
 
-              <label class="CVC"
-                ><span>CVC:<span class="error-mark">*</span></span>
-                <input type="text" name="CVC" placeholder="XXX" />
+              <label class="city"
+                ><span>Miasto: <span class="error-mark">*</span></span>
+                <input type="text" name="city" />
               </label>
-            </div>
-          </fieldset>
 
-          <button type="submit">Zarezerwuj pobyt</button>
-        </form>
-      </section>
+              <label class="postal"
+                ><span>Kod pocztowy: <span class="error-mark">*</span></span>
+                <input type="text" name="postal" placeholder="00-000" />
+              </label>
+
+              <label class="street"
+                ><span>Ulica i numer:<span class="error-mark">*</span></span>
+                <input type="text" name="street" />
+              </label>
+            </fieldset>
+            <fieldset id="credit-card">
+              <legend>Dane karty płatniczej</legend>
+
+              <label class="card-num"
+                ><span>Nr. karty:<span class="error-mark">*</span></span>
+                <input
+                  type="text"
+                  name="card-num"
+                  placeholder="XXXX XXXX XXXX XXXX"
+                />
+              </label>
+
+              <div id="credit-card-num">
+                <label class="expiration"
+                  ><span
+                    >Miesiąc i rok ważności:
+                    <span class="error-mark">*</span></span
+                  >
+                  <input type="text" name="expiration" placeholder="MM/RR" />
+                </label>
+
+                <label class="CVC"
+                  ><span>CVC:<span class="error-mark">*</span></span>
+                  <input type="text" name="CVC" placeholder="XXX" />
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit">Zarezerwuj pobyt</button>
+          </form>
+        </section>
+        <section id="guest-container">
+          <h2>Lista gości</h2>
+          <table id="guests-table">
+            <thead>
+              <tr>
+                <th>Imię i nazwisko</th>
+                <th>Wiek</th>
+                <th>Opiekun</th>
+                <th>Akcje</th>
+              </tr>
+            </thead>
+            <tbody id="guests-body"></tbody>
+          </table>
+          <button id="add-guest-btn">Dodaj gościa +</button>
+          <p>Liczba gości: <span id="row-count">0</span></p>
+        </section>
+      </div>
     </main>
   </body>
   <script src="index.js"></script>

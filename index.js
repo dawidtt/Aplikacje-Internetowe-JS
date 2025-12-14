@@ -83,14 +83,14 @@ function createValidates() {
       name: "city",
       validation: (value) => value.length > 0,
       error: () => {
-        return form["name"].value.length < 1 ? "Miasto nie może być pusty" : "";
+        return form["name"].value.length < 1 ? "Miasto nie może być puste" : "";
       },
     },
     {
       name: "postal",
       validation: (value) => /^\d{2}-\d{3}$/.test(value),
       error: () => {
-        return !/^\d{2}-\d{3}$/.test(form["name"].value)
+        return !/^\d{2}-\d{3}$/.test(form["postal"].value)
           ? "Kod pocztowy musi być w poprawnym formacie"
           : "";
       },
@@ -159,11 +159,29 @@ form.addEventListener("submit", (e) => {
 
   for (let i = 0; i < validates.length; i++) {
     const msg = validates[i].error();
-    console.log(msg);
     const label = document.querySelector("." + validates[i].name);
     if (msg != "") label.classList.add("error");
     errorList.push(msg);
   }
+
+  const table = document.querySelector("#guests-table");
+  const rows = table.querySelectorAll("tr");
+
+  for (const row of rows) {
+    console.log(row);
+    const select = row.querySelector("#age-select");
+    const babysitter = row.querySelector("#babysitter");
+    if (select !== null && babysitter !== null) {
+      console.log(select);
+      console.log(babysitter.value);
+
+      if (select.value == "dziecko" && babysitter.value == "") {
+        errorList.push("Każde dziecko musi mieć przypisanego opiekuna");
+        console.log(errorList);
+      }
+    }
+  }
+
   console.log(errorList);
   for (let i = 0; i < errorList.length; i++) {
     const li = document.createElement("li");
@@ -177,3 +195,74 @@ form.addEventListener("submit", (e) => {
     errorDivPath.appendChild(errorUl);
   } else form.submit();
 });
+
+// guests
+const tbody = document.getElementById("guests-body");
+
+const addGuestBtn = document.querySelector("#add-guest-btn");
+addGuestBtn.addEventListener("click", addRow);
+
+function addRow() {
+  const tr = document.createElement("tr");
+
+  tr.innerHTML = `
+  <tr>
+                <td><input type="text" /></td>
+                <td>
+                  <select name="age" id="age-select">
+                   <option value="">--puste--</option>
+                    <option value="dziecko">Dziecko</option>
+                    <option value="dorosly">Dorosły</option>
+                  </select>
+                </td>
+                <td><input id="babysitter" type="text" disabled required/></td>
+                <td>
+                  <div id="sort-btns"><button id="up-btn">↑</button><button id="down-btn">↓</button></div><button id="delete-btn">Usuń</button>
+                </td>
+              </tr>`;
+
+  const babysitter = tr.querySelector("#babysitter");
+  const ageSelect = tr.querySelector("#age-select");
+  ageSelect.addEventListener("change", () => {
+    if (ageSelect.value == "dziecko") babysitter.disabled = false;
+    else {
+      babysitter.value = "";
+      babysitter.disabled = true;
+    }
+  });
+
+  const deleteBtn = tr.querySelector("#delete-btn");
+
+  deleteBtn.addEventListener("click", () => {
+    tr.remove();
+    rowCountUpdate();
+  });
+
+  const upBtn = tr.querySelector("#up-btn");
+
+  upBtn.addEventListener("click", () => {
+    const previousElement = tr.previousElementSibling;
+
+    if (previousElement) {
+      tbody.insertBefore(tr, previousElement);
+    }
+  });
+
+  const downBtn = tr.querySelector("#down-btn");
+
+  downBtn.addEventListener("click", () => {
+    const nextElement = tr.nextElementSibling;
+
+    if (nextElement) {
+      tbody.insertBefore(nextElement, tr);
+    }
+  });
+  tbody.appendChild(tr);
+  rowCountUpdate();
+}
+
+function rowCountUpdate() {
+  const rowCount = document.querySelector("#row-count");
+  const rowCountNum = document.querySelectorAll("#guests-table tr").length - 1;
+  rowCount.textContent = rowCountNum;
+}
